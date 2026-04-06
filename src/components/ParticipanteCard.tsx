@@ -1,0 +1,81 @@
+import type { Participante } from "../models/Participante";
+
+interface CardProps {
+  participante: Participante;
+  onBorrarParticipante: (participanteId: number) => void;
+}
+
+export function ParticipanteCard({
+  participante,
+  onBorrarParticipante,
+}: CardProps) {
+  const obtenerClasePorNivel = () => {
+    switch (participante.nivel) {
+      case "Avanzado":
+        return "bg-red-100 border-2 border-solid border-red-500";
+
+      case "Intermedio":
+        return "bg-yellow-100 border-2 border-solid border-yellow-500";
+
+      case "Principiante":
+        return "bg-green-100 border-2 border-solid border-green-500";
+
+      default:
+        return "bg-green-100 border-2 border-solid border-green-500";
+    }
+  };
+
+  const cardClass = obtenerClasePorNivel();
+
+  const handleDelete = () => {
+    onBorrarParticipante(participante.id);
+  };
+
+  return (
+    <div
+      className={`shadow rounded p-4 hover:shadow-lg transition ${cardClass}`}
+    >
+      <div className="flex justify-between">
+        <h2 className="text-xl font-semibold text-gray-800 mb-2">
+          {participante.nombre}
+        </h2>
+        <button
+          onClick={handleDelete}
+          className="w-6 h-6 bg-red-500 text-white rounded hover:bg-red-300 self-center cursor-pointer"
+        >
+          X
+        </button>
+      </div>
+
+      <div className="space-y-1 text-sm text-gray-600 mb-3">
+        <p>
+          <span className="font-medium text-gray-700">País:</span>{" "}
+          {participante.pais}
+        </p>
+        <p>
+          <span className="font-medium text-gray-700">Modalidad:</span>{" "}
+          {participante.modalidad}
+        </p>
+        <p>
+          <span className="font-medium text-gray-700">Nivel:</span>{" "}
+          {participante.nivel}
+        </p>
+      </div>
+
+      <div className="flex flex-wrap gap-2 mt-2">
+        {participante.tecnologias.length > 0 ? (
+          participante.tecnologias.map((tech) => (
+            <span
+              key={tech}
+              className="bg-blue-100 text-blue-700 text-xs px-2 py-1 rounded-full"
+            >
+              {tech}
+            </span>
+          ))
+        ) : (
+          <span className="text-xs text-gray-400">Sin tecnologías</span>
+        )}
+      </div>
+    </div>
+  );
+}
