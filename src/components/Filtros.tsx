@@ -57,7 +57,9 @@ export function Filtros({ onFiltrar }: FiltrosProps) {
           value={filtros.modalidad}
           onChange={handleChange}
         >
-          <option value="">Selecciona una modalidad</option>
+          <option value="" disabled={true}>
+            Selecciona una modalidad
+          </option>
           {modalidades.map((modalidad) => (
             <option key={modalidad} value={modalidad}>
               {modalidad}
@@ -72,7 +74,9 @@ export function Filtros({ onFiltrar }: FiltrosProps) {
           value={filtros.nivel}
           onChange={handleChange}
         >
-          <option value="">Selecciona un nivel</option>
+          <option value="" disabled={true}>
+            Selecciona un nivel
+          </option>
           {nivelExperiencia.map((nivel) => (
             <option key={nivel} value={nivel}>
               {nivel}
@@ -82,7 +86,7 @@ export function Filtros({ onFiltrar }: FiltrosProps) {
 
         <button
           onClick={handleLimpiar}
-          className="w-fit px-4 bg-red-500 text-white px-4 py-2 rounded hover:bg-blue-700 self-center"
+          className="w-fit px-4 bg-red-500 text-white py-2 rounded hover:bg-blue-700 self-center"
         >
           Limpiar Filtros
         </button>

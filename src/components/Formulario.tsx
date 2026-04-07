@@ -192,7 +192,7 @@ export function Formulario({ onAgregarUsuario }: FormularioProps) {
               id="edad"
               name="edad"
               value={formulario.edad}
-              type="text"
+              type="number"
               onChange={handleChange}
               className="w-full rounded-lg border px-3 py-2.5 text-sm bg-white text-slate-800 placeholder-slate-400 "
             />
@@ -251,7 +251,7 @@ export function Formulario({ onAgregarUsuario }: FormularioProps) {
               <div key={tecnologia} className="flex items-center gap-2">
                 <label htmlFor={tecnologia}>{tecnologia}</label>
                 <input
-                  id="{tecnologia}"
+                  id={tecnologia}
                   key={tecnologia}
                   type="checkbox"
                   name="tecnologias"

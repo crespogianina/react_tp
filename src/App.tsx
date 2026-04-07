@@ -37,9 +37,10 @@ function App() {
   };
 
   const agregarParticipante = (usuario: Participante) => {
-    const nuevosParticipantes = [...participantesFiltrados, usuario];
+    const nuevosParticipantesFiltrados = [...participantesFiltrados, usuario];
+    const nuevosParticipantes = [...participantesList, usuario];
 
-    setParticipantesFiltrados(nuevosParticipantes);
+    setParticipantesFiltrados(nuevosParticipantesFiltrados);
     setParticipantesList((prev) => [...prev, usuario]);
 
     guardarParticipantesStorage(nuevosParticipantes);
@@ -56,16 +57,15 @@ function App() {
 
     setParticipantesList(participantesListFiltrados);
     setParticipantesFiltrados(participantes);
-    guardarParticipantesStorage(participantesListFiltrados);
+    guardarParticipantesStorage(participantes);
   };
 
   const guardarParticipantesStorage = (participantes: Participante[]) => {
-    console.log(participantes);
-    localStorage.setItem("paticipantes", JSON.stringify(participantes));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(participantes));
   };
 
   const obtenerParticipantesStorage = () => {
-    const participantesGuardados = localStorage.getItem("paticipantes");
+    const participantesGuardados = localStorage.getItem(STORAGE_KEY);
     if (participantesGuardados) {
       const participantesObj: Participante[] = JSON.parse(
         participantesGuardados,
@@ -73,6 +73,11 @@ function App() {
       setParticipantesFiltrados(participantesObj);
       setParticipantesList(participantesObj);
     }
+  };
+
+  const handleResetearDatos = () => {
+    setParticipantesList([]);
+    setParticipantesFiltrados([]);
   };
 
   return (
@@ -97,7 +102,7 @@ function App() {
       <main className="max-w-6xl mx-auto p-6">
         <Formulario onAgregarUsuario={agregarParticipante} />
 
-        <div className="border-t border-slate-200 mt-5 p-4">
+        <div className="flex flex-row border-t border-slate-200 mt-5 p-4">
           <Filtros onFiltrar={aplicarFiltros} />
         </div>
 
@@ -107,6 +112,19 @@ function App() {
               Mostrando {participantesFiltrados.length} de{" "}
               {participantesList.length}
             </span>
+          </div>
+
+          <div className="flex w-full justify-center">
+            {participantesFiltrados?.length ? (
+              <button
+                onClick={handleResetearDatos}
+                className="w-fit px-4 bg-red-500 text-white py-2 rounded hover:bg-blue-700 self-center"
+              >
+                Resetear datos
+              </button>
+            ) : (
+              <></>
+            )}
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
