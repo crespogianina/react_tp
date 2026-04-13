@@ -3,7 +3,7 @@ export type Nivel = 'Principiante' | 'Intermedio' | 'Avanzado';
 export type Tecnologia = 'React' | 'Angular' | 'Vue' | 'Node' | 'Python' | 'Java';
 
 export interface Participante {
-    id: number;
+    id?: number;
     nombre: string;
     email: string;
     edad: number;

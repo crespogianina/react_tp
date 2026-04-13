@@ -9,6 +9,7 @@ import {
   type Nivel,
   type Tecnologia,
 } from "../models/Participante";
+import { useParticipantes } from "../context/ParticipantesContext";
 
 interface FormularioState {
   nombre: string;
@@ -34,13 +35,11 @@ const initialState: FormularioState = {
 
 const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
-interface FormularioProps {
-  onAgregarUsuario: (usuario: Participante) => void;
-}
-
-export function Formulario({ onAgregarUsuario }: FormularioProps) {
+export function Formulario() {
   const [formulario, setFormulario] = useState<FormularioState>(initialState);
   const [errores, setErrores] = useState<Record<string, string>>({});
+
+  const { agregar } = useParticipantes();
 
   const handleChange = (
     evento: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
@@ -85,7 +84,7 @@ export function Formulario({ onAgregarUsuario }: FormularioProps) {
 
     const participante = obtenerParticipante();
 
-    onAgregarUsuario(participante);
+    agregar(participante);
     limpiarFormulario();
   };
 
@@ -108,6 +107,7 @@ export function Formulario({ onAgregarUsuario }: FormularioProps) {
       nuevosErrores.edad = "La edad debe ser mayor a 0";
     }
 
+    console.log(formulario.pais);
     if (!formulario.pais) {
       nuevosErrores.pais = "Debes seleccionar un país";
     }
@@ -137,7 +137,6 @@ export function Formulario({ onAgregarUsuario }: FormularioProps) {
     } = formulario;
 
     return {
-      id: new Date().getTime(),
       nombre,
       edad,
       email,
