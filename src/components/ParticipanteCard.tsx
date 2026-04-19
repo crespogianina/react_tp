@@ -1,14 +1,13 @@
+import { useParticipantes } from "../context/ParticipantesContext";
 import type { Participante } from "../models/Participante";
 
 interface CardProps {
   participante: Participante;
-  onBorrarParticipante: (participanteId: number) => void;
 }
 
-export function ParticipanteCard({
-  participante,
-  onBorrarParticipante,
-}: CardProps) {
+export function ParticipanteCard({ participante }: CardProps) {
+  const { eliminar } = useParticipantes();
+
   const obtenerClasePorNivel = () => {
     switch (participante.nivel) {
       case "Avanzado":
@@ -28,7 +27,7 @@ export function ParticipanteCard({
   const cardClass = obtenerClasePorNivel();
 
   const handleDelete = () => {
-    onBorrarParticipante(participante.id);
+    eliminar(participante.id);
   };
 
   return (

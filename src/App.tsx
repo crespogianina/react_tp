@@ -1,84 +1,47 @@
-import { useEffect, useState } from "react";
-import type { Filtro, Participante } from "./models/Participante";
+import { useMemo, useState } from "react";
+import { Filtros } from "./components/Filtros";
 import { Formulario } from "./components/Formulario";
 import { ParticipanteCard } from "./components/ParticipanteCard";
-import { Filtros } from "./components/Filtros";
+import { useParticipantes } from "./context/ParticipantesContext";
+import type { Filtro } from "./models/Participante";
+const initialFiltros: Filtro = {
+  nombre: "",
+  modalidad: "",
+  nivel: "",
+};
 
-const STORAGE_KEY = "participantes";
+export function App() {
+  const { participantes, resetear } = useParticipantes();
 
-function App() {
-  const [participantesList, setParticipantesList] = useState<Participante[]>(
-    [],
-  );
+  const [filtros, setFiltros] = useState<Filtro>(initialFiltros);
 
-  const [participantesFiltrados, setParticipantesFiltrados] = useState<
-    Participante[]
-  >([]);
+  // const participantesFiltrados = useMemo(() => {
+  //   return participantes.filter((p) => {
+  //     const coincideNombre = p.nombre
+  //       .toLowerCase()
+  //       .includes(filtros.nombre.toLowerCase());
 
-  useEffect(() => {
-    obtenerParticipantesStorage();
-  }, []);
+  //     const coincideModalidad =
+  //       !filtros.modalidad || p.modalidad === filtros.modalidad;
 
-  const aplicarFiltros = (filtros: Filtro) => {
-    const resultado = participantesList?.filter((p) => {
-      const coincideNombre = p.nombre
-        .toLowerCase()
-        .includes(filtros.nombre.toLowerCase());
+  //     const coincideNivel = !filtros.nivel || p.nivel === filtros.nivel;
 
-      const coincideModalidad =
-        !filtros.modalidad || p.modalidad === filtros.modalidad;
+  //     return coincideNombre && coincideModalidad && coincideNivel;
+  //   });
+  // }, [participantes, filtros]);
 
-      const coincideNivel = !filtros.nivel || p.nivel === filtros.nivel;
+  const participantesFiltrados = participantes.filter((p) => {
+    const coincideNombre = p.nombre
+      .toLowerCase()
+      .includes(filtros.nombre.toLowerCase());
 
-      return coincideNombre && coincideModalidad && coincideNivel;
-    });
+    const coincideModalidad =
+      !filtros.modalidad || p.modalidad === filtros.modalidad;
 
-    setParticipantesFiltrados(resultado);
-  };
+    const coincideNivel = !filtros.nivel || p.nivel === filtros.nivel;
 
-  const agregarParticipante = (usuario: Participante) => {
-    const nuevosParticipantesFiltrados = [...participantesFiltrados, usuario];
-    const nuevosParticipantes = [...participantesList, usuario];
-
-    setParticipantesFiltrados(nuevosParticipantesFiltrados);
-    setParticipantesList((prev) => [...prev, usuario]);
-
-    guardarParticipantesStorage(nuevosParticipantes);
-  };
-
-  const borrarParticipante = (participanteId: number) => {
-    const participantesListFiltrados = participantesList.filter(
-      (participante) => participante.id !== participanteId,
-    );
-
-    const participantes = participantesFiltrados.filter(
-      (participante) => participante.id !== participanteId,
-    );
-
-    setParticipantesList(participantesListFiltrados);
-    setParticipantesFiltrados(participantes);
-    guardarParticipantesStorage(participantes);
-  };
-
-  const guardarParticipantesStorage = (participantes: Participante[]) => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(participantes));
-  };
-
-  const obtenerParticipantesStorage = () => {
-    const participantesGuardados = localStorage.getItem(STORAGE_KEY);
-    if (participantesGuardados) {
-      const participantesObj: Participante[] = JSON.parse(
-        participantesGuardados,
-      );
-      setParticipantesFiltrados(participantesObj);
-      setParticipantesList(participantesObj);
-    }
-  };
-
-  const handleResetearDatos = () => {
-    setParticipantesList([]);
-    setParticipantesFiltrados([]);
-  };
+    return coincideNombre && coincideModalidad && coincideNivel;
+  });
 
   return (
     <div className="min-h-screen bg-slate-50">
@@ -93,31 +56,31 @@ function App() {
           <div className="flex items-center gap-2 bg-blue-50 border border-blue-200 text-blue-700 px-4 py-2 rounded-full">
             <span className="w-2 h-2 rounded-full bg-blue-500" />
             <span className="text-sm font-semibold">
-              {participantesList.length} registrados
+              {participantes.length} registrados
             </span>
           </div>
         </div>
       </header>
 
       <main className="max-w-6xl mx-auto p-6">
-        <Formulario onAgregarUsuario={agregarParticipante} />
+        <Formulario />
 
         <div className="flex flex-row border-t border-slate-200 mt-5 p-4">
-          <Filtros onFiltrar={aplicarFiltros} />
+          <Filtros onFiltrar={setFiltros} />
         </div>
 
         <section>
           <div className="flex items-center justify-center mb-4">
             <span className="text-xs text-slate-500 bg-slate-200 px-3 py-1 rounded-full justify-center self-center">
               Mostrando {participantesFiltrados.length} de{" "}
-              {participantesList.length}
+              {participantes.length}
             </span>
           </div>
 
           <div className="flex w-full justify-center">
             {participantesFiltrados?.length ? (
               <button
-                onClick={handleResetearDatos}
+                onClick={resetear}
                 className="w-fit px-4 bg-red-500 text-white py-2 rounded hover:bg-blue-700 self-center"
               >
                 Resetear datos
@@ -133,7 +96,6 @@ function App() {
                 <ParticipanteCard
                   key={participante.id}
                   participante={participante}
-                  onBorrarParticipante={borrarParticipante}
                 ></ParticipanteCard>
               ))
             ) : (
