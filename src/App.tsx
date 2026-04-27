@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { Filtros } from "./components/Filtros";
 import { Formulario } from "./components/Formulario";
 import { ParticipanteCard } from "./components/ParticipanteCard";
@@ -14,21 +14,6 @@ export function App() {
   const { participantes, resetear } = useParticipantes();
 
   const [filtros, setFiltros] = useState<Filtro>(initialFiltros);
-
-  // const participantesFiltrados = useMemo(() => {
-  //   return participantes.filter((p) => {
-  //     const coincideNombre = p.nombre
-  //       .toLowerCase()
-  //       .includes(filtros.nombre.toLowerCase());
-
-  //     const coincideModalidad =
-  //       !filtros.modalidad || p.modalidad === filtros.modalidad;
-
-  //     const coincideNivel = !filtros.nivel || p.nivel === filtros.nivel;
-
-  //     return coincideNombre && coincideModalidad && coincideNivel;
-  //   });
-  // }, [participantes, filtros]);
 
   const participantesFiltrados = participantes.filter((p) => {
     const coincideNombre = p.nombre
@@ -92,12 +77,15 @@ export function App() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
             {participantesFiltrados?.length ? (
-              participantesFiltrados.map((participante) => (
-                <ParticipanteCard
-                  key={participante.id}
-                  participante={participante}
-                ></ParticipanteCard>
-              ))
+              participantesFiltrados.map(
+                (participante) =>
+                  participante && (
+                    <ParticipanteCard
+                      key={participante.id}
+                      participante={participante}
+                    ></ParticipanteCard>
+                  ),
+              )
             ) : (
               <span className="col-span-full text-center text-sm font-medium text-slate-600">
                 No hay participantes

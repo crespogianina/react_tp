@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   modalidades,
   paises,
@@ -39,7 +39,22 @@ export function Formulario() {
   const [formulario, setFormulario] = useState<FormularioState>(initialState);
   const [errores, setErrores] = useState<Record<string, string>>({});
 
-  const { agregar } = useParticipantes();
+  const { agregar, editar, participanteEditar } = useParticipantes();
+
+  useEffect(() => {
+    if (participanteEditar) {
+      setFormulario({
+        nombre: participanteEditar.nombre,
+        email: participanteEditar.email,
+        edad: participanteEditar.edad,
+        pais: participanteEditar.pais,
+        modalidad: participanteEditar.modalidad,
+        tecnologias: participanteEditar.tecnologias,
+        nivel: participanteEditar.nivel,
+        aceptaTerminos: participanteEditar.aceptaTerminos,
+      });
+    }
+  }, [participanteEditar]);
 
   const handleChange = (
     evento: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
@@ -57,7 +72,6 @@ export function Formulario() {
     evento: React.ChangeEvent<HTMLInputElement>,
   ) => {
     const { value, checked } = evento.target as HTMLInputElement;
-
     setFormulario((prev) => ({
       ...prev,
       tecnologias: checked
@@ -84,7 +98,12 @@ export function Formulario() {
 
     const participante = obtenerParticipante();
 
-    agregar(participante);
+    if (participanteEditar) {
+      editar({ ...participante, id: participanteEditar.id });
+    } else {
+      agregar(participante);
+    }
+
     limpiarFormulario();
   };
 
@@ -107,7 +126,6 @@ export function Formulario() {
       nuevosErrores.edad = "La edad debe ser mayor a 0";
     }
 
-    console.log(formulario.pais);
     if (!formulario.pais) {
       nuevosErrores.pais = "Debes seleccionar un país";
     }
@@ -308,7 +326,7 @@ export function Formulario() {
           type="submit"
           className="w-fit px-4 bg-blue-600 text-white py-2 rounded hover:bg-blue-700 self-center"
         >
-          Enviar
+          {participanteEditar ? "Actualizar" : "Crear"}
         </button>
       </form>
     </section>

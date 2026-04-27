@@ -14,53 +14,6 @@ export interface Participante {
     aceptaTerminos: boolean;
 }
 
-export const participantes: Participante[] = [
-    {
-        "id": 1,
-        "nombre": "Juan Pérez",
-        "email": "juan.perez@gmail.com",
-        "edad": 25,
-        "pais": "Argentina",
-        "modalidad": "Virtual",
-        "tecnologias": ["Java", "Python", "Angular"],
-        "nivel": "Principiante",
-        "aceptaTerminos": true
-    },
-    {
-        "id": 2,
-        "nombre": "María González",
-        "email": "maria.gonzalez@gmail.com",
-        "edad": 30,
-        "pais": "Chile",
-        "modalidad": "Presencial",
-        "tecnologias": ["React", "Vue"],
-        "nivel": "Avanzado",
-        "aceptaTerminos": true
-    },
-    {
-        "id": 3,
-        "nombre": "Carlos Rodríguez",
-        "email": "carlos.rodriguez@gmail.com",
-        "edad": 28,
-        "pais": "México",
-        "modalidad": "Hibrido",
-        "tecnologias": ["Python"],
-        "nivel": "Intermedio",
-        "aceptaTerminos": true
-    },
-    {
-        "id": 4,
-        "nombre": "Lucía Fernández",
-        "email": "lucia.fernandez@gmail.com",
-        "edad": 22,
-        "pais": "Uruguay",
-        "modalidad": "Hibrido",
-        "tecnologias": ["React", "Angular", "Node"],
-        "nivel": "Principiante",
-        "aceptaTerminos": true
-    }
-]
-
 export const modalidades: Modalidad[] = [
     "Presencial",
     "Virtual",

@@ -6,7 +6,7 @@ interface CardProps {
 }
 
 export function ParticipanteCard({ participante }: CardProps) {
-  const { eliminar } = useParticipantes();
+  const { eliminar, setParticipanteEditar } = useParticipantes();
 
   const obtenerClasePorNivel = () => {
     switch (participante.nivel) {
@@ -27,7 +27,13 @@ export function ParticipanteCard({ participante }: CardProps) {
   const cardClass = obtenerClasePorNivel();
 
   const handleDelete = () => {
-    eliminar(participante.id);
+    if (participante.id) {
+      eliminar(participante.id);
+    }
+  };
+
+  const handleEdit = () => {
+    setParticipanteEditar(participante);
   };
 
   return (
@@ -38,12 +44,6 @@ export function ParticipanteCard({ participante }: CardProps) {
         <h2 className="text-xl font-semibold text-gray-800 mb-2">
           {participante.nombre}
         </h2>
-        <button
-          onClick={handleDelete}
-          className="w-6 h-6 bg-red-500 text-white rounded hover:bg-red-300 self-center cursor-pointer"
-        >
-          X
-        </button>
       </div>
 
       <div className="space-y-1 text-sm text-gray-600 mb-3">
@@ -74,6 +74,22 @@ export function ParticipanteCard({ participante }: CardProps) {
         ) : (
           <span className="text-xs text-gray-400">Sin tecnologías</span>
         )}
+      </div>
+
+      <div className="flex flex-row gap-2 pt-2">
+        <button
+          onClick={handleEdit}
+          className="bg-blue-500 text-white px-2 py-1 rounded  hover:bg-blue-300 self-center cursor-pointer"
+        >
+          Editar
+        </button>
+
+        <button
+          onClick={handleDelete}
+          className=" bg-red-500 text-white rounded px-2 py-1 hover:bg-red-300 self-center cursor-pointer"
+        >
+          Eliminar
+        </button>
       </div>
     </div>
   );

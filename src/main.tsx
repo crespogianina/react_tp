@@ -5,9 +5,9 @@ import App from "./App.tsx";
 import { ParticipantesProvider } from "./context/ParticipantesContext.tsx";
 
 createRoot(document.getElementById("root")!).render(
-  // <StrictMode>
-  <ParticipantesProvider>
-    <App />
-  </ParticipantesProvider>,
-  // </StrictMode>,
+  <StrictMode>
+    <ParticipantesProvider>
+      <App />
+    </ParticipantesProvider>
+  </StrictMode>,
 );
