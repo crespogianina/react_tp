@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router-dom";
 import { useParticipantes } from "../context/ParticipantesContext";
 import type { Participante } from "../models/Participante";
 
@@ -6,7 +7,9 @@ interface CardProps {
 }
 
 export function ParticipanteCard({ participante }: CardProps) {
-  const { eliminar, setParticipanteEditar } = useParticipantes();
+  const { eliminar } = useParticipantes();
+
+  const navigate = useNavigate();
 
   const obtenerClasePorNivel = () => {
     switch (participante.nivel) {
@@ -33,7 +36,7 @@ export function ParticipanteCard({ participante }: CardProps) {
   };
 
   const handleEdit = () => {
-    setParticipanteEditar(participante);
+    navigate(`/editar/${participante.id}`);
   };
 
   return (

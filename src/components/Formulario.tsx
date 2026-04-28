@@ -35,7 +35,11 @@ const initialState: FormularioState = {
 
 const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
-export function Formulario() {
+interface Props {
+  onSuccess: () => void;
+}
+
+export function Formulario({ onSuccess }: Props) {
   const [formulario, setFormulario] = useState<FormularioState>(initialState);
   const [errores, setErrores] = useState<Record<string, string>>({});
 
@@ -104,6 +108,7 @@ export function Formulario() {
       agregar(participante);
     }
 
+    onSuccess();
     limpiarFormulario();
   };
 
