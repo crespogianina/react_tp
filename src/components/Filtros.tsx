@@ -46,20 +46,18 @@ export function Filtros({ onFiltrar }: FiltrosProps) {
           type="text"
           name="nombre"
           id="nombre"
-          className="rounded-lg border px-3 py-2.5 text-sm bg-white text-slate-800 placeholder-slate-400 "
+          className="rounded-lg border px-1 py-2.5 text-sm bg-white text-slate-800 placeholder-slate-400 "
           value={filtros.nombre}
           onChange={handleChange}
         />
         <select
           name="modalidad"
           id="modalidad"
-          className="rounded-lg border px-3 py-2.5 text-sm bg-white text-slate-800 placeholder-slate-400 "
+          className="rounded-lg border px-2 py-2.5 text-sm bg-white text-slate-800 placeholder-slate-400 "
           value={filtros.modalidad}
           onChange={handleChange}
         >
-          <option value="" disabled={true}>
-            Selecciona una modalidad
-          </option>
+          <option value="">Todas</option>
           {modalidades.map((modalidad) => (
             <option key={modalidad} value={modalidad}>
               {modalidad}
@@ -70,13 +68,11 @@ export function Filtros({ onFiltrar }: FiltrosProps) {
         <select
           name="nivel"
           id="nivel"
-          className="rounded-lg border px-3 py-2.5 text-sm bg-white text-slate-800 placeholder-slate-400 "
+          className="rounded-lg border px-2 py-2.5 text-sm bg-white text-slate-800 placeholder-slate-400 "
           value={filtros.nivel}
           onChange={handleChange}
         >
-          <option value="" disabled={true}>
-            Selecciona un nivel
-          </option>
+          <option value="">Todos</option>
           {nivelExperiencia.map((nivel) => (
             <option key={nivel} value={nivel}>
               {nivel}
@@ -86,7 +82,7 @@ export function Filtros({ onFiltrar }: FiltrosProps) {
 
         <button
           onClick={handleLimpiar}
-          className="w-fit px-4 bg-red-500 text-white py-2 rounded hover:bg-blue-700 self-center"
+          className="w-fit px-2 bg-red-500 text-white py-2 rounded hover:bg-blue-700 self-center"
         >
           Limpiar Filtros
         </button>

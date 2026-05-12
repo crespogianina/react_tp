@@ -26,7 +26,7 @@ const initialState: FormularioState = {
   nombre: "",
   email: "",
   edad: 0,
-  pais: "",
+  pais: paises[0],
   modalidad: "Presencial",
   tecnologias: [],
   nivel: "Principiante",
@@ -95,7 +95,9 @@ export function Formulario({ onSuccess }: Props) {
     }));
   };
 
-  const onSubmitForm = (event: React.FormEvent<HTMLFormElement>): void => {
+  const onSubmitForm = async (
+    event: React.FormEvent<HTMLFormElement>,
+  ): Promise<void> => {
     event.preventDefault();
 
     if (!validarErrores()) return;
@@ -103,13 +105,13 @@ export function Formulario({ onSuccess }: Props) {
     const participante = obtenerParticipante();
 
     if (participanteEditar) {
-      editar({ ...participante, id: participanteEditar.id });
+      await editar({ ...participante, id: participanteEditar.id });
     } else {
-      agregar(participante);
+      await agregar(participante);
     }
 
-    onSuccess();
     limpiarFormulario();
+    onSuccess();
   };
 
   const validarErrores = () => {
@@ -230,7 +232,9 @@ export function Formulario({ onSuccess }: Props) {
               onChange={handleChange}
               className="w-full rounded-lg border px-3 py-2.5 text-sm bg-white text-slate-800 placeholder-slate-400 "
             >
-              <option value="''"> Seleccione un pais </option>
+              <option value="''" disabled={true}>
+                Seleccione un pais
+              </option>
               {paises.map((pais) => (
                 <option key={pais} value={pais}>
                   {pais}

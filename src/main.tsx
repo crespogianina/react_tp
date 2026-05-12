@@ -1,16 +1,19 @@
-import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
-import "./index.css";
-import App from "./App.tsx";
-import { ParticipantesProvider } from "./context/ParticipantesContext.tsx";
+import React from "react";
+import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
+import "./index.css";
+import App from "./App";
+import { AuthProvider } from "./context/AuthContext";
+import { ParticipantesProvider } from "./context/ParticipantesContext";
 
-createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <ParticipantesProvider>
-      <BrowserRouter>
-        <App />
-      </BrowserRouter>
-    </ParticipantesProvider>
-  </StrictMode>,
+ReactDOM.createRoot(document.getElementById("root")!).render(
+  <React.StrictMode>
+    <BrowserRouter>
+      <AuthProvider>
+        <ParticipantesProvider>
+          <App />
+        </ParticipantesProvider>
+      </AuthProvider>
+    </BrowserRouter>
+  </React.StrictMode>,
 );

@@ -21,7 +21,7 @@ export default function EditarPage() {
     <div className="p-6">
       <h1 className="text-xl font-bold">Editar Participante</h1>
 
-      <Formulario onSuccess={() => navigate("/")} />
+      <Formulario onSuccess={() => navigate("/lista")} />
     </div>
   );
 }

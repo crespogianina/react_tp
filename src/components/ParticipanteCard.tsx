@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { useParticipantes } from "../context/ParticipantesContext";
 import type { Participante } from "../models/Participante";
+import { useAuth } from "../context/AuthContext";
 
 interface CardProps {
   participante: Participante;
@@ -8,6 +9,7 @@ interface CardProps {
 
 export function ParticipanteCard({ participante }: CardProps) {
   const { eliminar } = useParticipantes();
+  const { user } = useAuth();
 
   const navigate = useNavigate();
 
@@ -45,21 +47,21 @@ export function ParticipanteCard({ participante }: CardProps) {
     >
       <div className="flex justify-between">
         <h2 className="text-xl font-semibold text-gray-800 mb-2">
-          {participante.nombre}
+          {participante.nombre} - {participante.edad} años
         </h2>
       </div>
 
       <div className="space-y-1 text-sm text-gray-600 mb-3">
         <p>
-          <span className="font-medium text-gray-700">País:</span>{" "}
+          <span className="font-medium text-gray-700">País: </span>
           {participante.pais}
         </p>
         <p>
-          <span className="font-medium text-gray-700">Modalidad:</span>{" "}
+          <span className="font-medium text-gray-700">Modalidad: </span>
           {participante.modalidad}
         </p>
         <p>
-          <span className="font-medium text-gray-700">Nivel:</span>{" "}
+          <span className="font-medium text-gray-700">Nivel: </span>
           {participante.nivel}
         </p>
       </div>
@@ -79,21 +81,23 @@ export function ParticipanteCard({ participante }: CardProps) {
         )}
       </div>
 
-      <div className="flex flex-row gap-2 pt-2">
-        <button
-          onClick={handleEdit}
-          className="bg-blue-500 text-white px-2 py-1 rounded  hover:bg-blue-300 self-center cursor-pointer"
-        >
-          Editar
-        </button>
+      {user?.rol === "admin" && (
+        <div className="flex flex-row justify-around pt-4">
+          <button
+            onClick={handleEdit}
+            className="bg-blue-500 text-white px-2 py-1 rounded  hover:bg-blue-300 self-center cursor-pointer"
+          >
+            Editar
+          </button>
 
-        <button
-          onClick={handleDelete}
-          className=" bg-red-500 text-white rounded px-2 py-1 hover:bg-red-300 self-center cursor-pointer"
-        >
-          Eliminar
-        </button>
-      </div>
+          <button
+            onClick={handleDelete}
+            className=" bg-red-500 text-white rounded px-2 py-1 hover:bg-red-300 self-center cursor-pointer"
+          >
+            Eliminar
+          </button>
+        </div>
+      )}
     </div>
   );
 }
