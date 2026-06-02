@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import {
   modalidades,
   paises,
@@ -10,6 +10,7 @@ import {
   type Tecnologia,
 } from "../models/Participante";
 import { useParticipantes } from "../context/ParticipantesContext";
+import { useForm } from "../hooks/useForm";
 
 interface FormularioState {
   nombre: string;
@@ -40,10 +41,30 @@ interface Props {
 }
 
 export function Formulario({ onSuccess }: Props) {
-  const [formulario, setFormulario] = useState<FormularioState>(initialState);
+  const {
+    form: formulario,
+    setForm: setFormulario,
+    handleChange,
+    resetForm,
+  } = useForm<FormularioState>(initialState);
+  // const [formulario, setFormulario] = useState<FormularioState>(initialState); //Antes
   const [errores, setErrores] = useState<Record<string, string>>({});
 
   const { agregar, editar, participanteEditar } = useParticipantes();
+
+  const nombreRef = useRef<HTMLInputElement>(null);
+  const nombreId = useId();
+  const emailId = useId();
+  const edadId = useId();
+  const paisId = useId();
+  const modalidadId = useId();
+  const tecnologiaId = useId();
+  const nivelId = useId();
+  const aceptaTerminosId = useId();
+
+  useEffect(() => {
+    nombreRef.current?.focus();
+  }, []);
 
   useEffect(() => {
     if (participanteEditar) {
@@ -60,17 +81,17 @@ export function Formulario({ onSuccess }: Props) {
     }
   }, [participanteEditar]);
 
-  const handleChange = (
-    evento: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
-  ) => {
-    const { name, value } = evento.target as HTMLInputElement;
+  // const handleChange = (
+  //   evento: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
+  // ) => {
+  //   const { name, value } = evento.target as HTMLInputElement;
 
-    setFormulario((prev) => ({ ...prev, [name]: value }));
-    setErrores((prev) => ({
-      ...prev,
-      [name]: "",
-    }));
-  };
+  //   setFormulario((prev) => ({ ...prev, [name]: value }));
+  //   setErrores((prev) => ({
+  //     ...prev,
+  //     [name]: "",
+  //   }));
+  // };
 
   const handleCheckboxTecnologias = (
     evento: React.ChangeEvent<HTMLInputElement>,
@@ -81,17 +102,6 @@ export function Formulario({ onSuccess }: Props) {
       tecnologias: checked
         ? [...prev.tecnologias, value as Tecnologia]
         : prev.tecnologias.filter((i) => i !== value),
-    }));
-  };
-
-  const handleCheckboxTerminos = (
-    evento: React.ChangeEvent<HTMLInputElement>,
-  ) => {
-    const { checked } = evento.target as HTMLInputElement;
-
-    setFormulario((prev) => ({
-      ...prev,
-      aceptaTerminos: checked,
     }));
   };
 
@@ -174,7 +184,8 @@ export function Formulario({ onSuccess }: Props) {
   };
 
   const limpiarFormulario = () => {
-    setFormulario({ ...initialState });
+    // setFormulario({ ...initialState });
+    resetForm();
     setErrores({});
   };
 
@@ -185,10 +196,11 @@ export function Formulario({ onSuccess }: Props) {
       <form onSubmit={(e) => onSubmitForm(e)} className="flex gap-6 flex-col">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="flex flex-col">
-            <label htmlFor="nombre">Nombre:</label>
+            <label htmlFor={nombreId}>Nombre:</label>
             <input
-              id="nombre"
+              id={nombreId}
               name="nombre"
+              ref={nombreRef}
               value={formulario.nombre}
               type="text"
               onChange={handleChange}
@@ -198,9 +210,9 @@ export function Formulario({ onSuccess }: Props) {
           </div>
 
           <div className="flex flex-col">
-            <label htmlFor="email">Email:</label>
+            <label htmlFor={emailId}>Email:</label>
             <input
-              id="email"
+              id={emailId}
               name="email"
               value={formulario.email}
               type="text"
@@ -211,9 +223,9 @@ export function Formulario({ onSuccess }: Props) {
           </div>
 
           <div className="flex flex-col">
-            <label htmlFor="edad">Edad:</label>
+            <label htmlFor={edadId}>Edad:</label>
             <input
-              id="edad"
+              id={edadId}
               name="edad"
               value={formulario.edad}
               type="number"
@@ -224,9 +236,9 @@ export function Formulario({ onSuccess }: Props) {
           </div>
 
           <div className="flex flex-col">
-            <label htmlFor="pais">Pais:</label>
+            <label htmlFor={paisId}>Pais:</label>
             <select
-              id="pais"
+              id={paisId}
               name="pais"
               value={formulario.pais}
               onChange={handleChange}
@@ -249,20 +261,25 @@ export function Formulario({ onSuccess }: Props) {
           <label htmlFor="modalidad">Modalidad:</label>
 
           <div className="flex flex-row justify-around">
-            {modalidades.map((modalidad, i) => (
-              <div className="flex flex-row gap-2 content-center" key={i}>
-                <label htmlFor={modalidad}>{modalidad}</label>
-                <input
-                  key={i}
-                  type="radio"
-                  name="modalidad"
-                  value={modalidad}
-                  checked={formulario.modalidad === modalidad}
-                  onChange={handleChange}
-                  className="w-full rounded-lg border px-3 py-2.5 text-sm bg-white text-slate-800 placeholder-slate-400 "
-                />
-              </div>
-            ))}
+            {modalidades.map((modalidad, i) => {
+              const id = `${modalidadId}-${modalidad}`;
+
+              return (
+                <div className="flex flex-row gap-2 content-center" key={i}>
+                  <label htmlFor={modalidadId}>{modalidad}</label>
+                  <input
+                    key={i}
+                    id={id}
+                    type="radio"
+                    name="modalidad"
+                    value={modalidad}
+                    checked={formulario.modalidad === modalidad}
+                    onChange={handleChange}
+                    className="w-full rounded-lg border px-3 py-2.5 text-sm bg-white text-slate-800 placeholder-slate-400 "
+                  />
+                </div>
+              );
+            })}
           </div>
           {errores.modalidad && (
             <p style={{ color: "red" }}>{errores.modalidad}</p>
@@ -273,21 +290,24 @@ export function Formulario({ onSuccess }: Props) {
           <label htmlFor="tecnologias">Tecnologias:</label>
 
           <div className="grid grid-cols-2 md:grid-cols-3 gap-2  justify-items-center">
-            {tecnologias.map((tecnologia) => (
-              <div key={tecnologia} className="flex items-center gap-2">
-                <label htmlFor={tecnologia}>{tecnologia}</label>
-                <input
-                  id={tecnologia}
-                  key={tecnologia}
-                  type="checkbox"
-                  name="tecnologias"
-                  value={tecnologia}
-                  checked={formulario.tecnologias.includes(tecnologia)}
-                  onChange={handleCheckboxTecnologias}
-                  className="rounded-lg border"
-                />
-              </div>
-            ))}
+            {tecnologias.map((tecnologia) => {
+              const id = `${tecnologiaId}-${tecnologia}`;
+              return (
+                <div key={tecnologia} className="flex items-center gap-2">
+                  <label htmlFor={tecnologia}>{tecnologia}</label>
+                  <input
+                    id={id}
+                    key={tecnologia}
+                    type="checkbox"
+                    name="tecnologias"
+                    value={tecnologia}
+                    checked={formulario.tecnologias.includes(tecnologia)}
+                    onChange={handleCheckboxTecnologias}
+                    className="rounded-lg border"
+                  />
+                </div>
+              );
+            })}
           </div>
           {errores.tecnologias && (
             <p style={{ color: "red" }}>{errores.tecnologias}</p>
@@ -295,9 +315,9 @@ export function Formulario({ onSuccess }: Props) {
         </div>
 
         <div className="flex flex-col">
-          <label htmlFor="nivelExperiencia">Nivel Experiencia:</label>
+          <label htmlFor={nivelId}>Nivel Experiencia:</label>
           <select
-            id="nivelExperiencia"
+            id={nivelId}
             name="nivel"
             value={formulario.nivel}
             onChange={handleChange}
@@ -316,14 +336,14 @@ export function Formulario({ onSuccess }: Props) {
 
         <div className="flex items-center gap-2">
           <input
-            id="aceptaTerminos"
+            id={aceptaTerminosId}
             type="checkbox"
             name="aceptaTerminos"
             checked={formulario.aceptaTerminos}
-            onChange={handleCheckboxTerminos}
+            onChange={handleChange}
             className="h-4 w-4 rounded border-gray-300"
           />
-          <label htmlFor="aceptaTerminos" className="text-sm text-slate-800">
+          <label htmlFor={aceptaTerminosId} className="text-sm text-slate-800">
             Acepto términos y condiciones
           </label>
           {errores.aceptaTerminos && (

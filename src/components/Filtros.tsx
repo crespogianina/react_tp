@@ -1,9 +1,11 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   modalidades,
   nivelExperiencia,
   type Filtro,
 } from "../models/Participante";
+import { useFocusShortcut } from "../hooks/useFocusShortCut";
+import { useDebounce } from "../hooks/useDebounce";
 
 interface FiltrosProps {
   onFiltrar: (filtros: Filtro) => void;
@@ -17,6 +19,15 @@ const initialFiltros: Filtro = {
 
 export function Filtros({ onFiltrar }: FiltrosProps) {
   const [filtros, setFiltros] = useState<Filtro>(initialFiltros);
+  const filtrosDebounced = useDebounce(filtros, 400);
+
+  const filtroRef = useRef<HTMLInputElement>(null);
+
+  useFocusShortcut(filtroRef, "b");
+
+  useEffect(() => {
+    onFiltrar(filtrosDebounced);
+  }, [filtrosDebounced, onFiltrar]);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
@@ -29,12 +40,12 @@ export function Filtros({ onFiltrar }: FiltrosProps) {
     };
 
     setFiltros(nuevosFiltros);
-    onFiltrar(nuevosFiltros);
+    // onFiltrar(nuevosFiltros);
   };
 
   const handleLimpiar = () => {
     setFiltros(initialFiltros);
-    onFiltrar(initialFiltros);
+    // onFiltrar(initialFiltros);
   };
 
   return (
@@ -46,6 +57,7 @@ export function Filtros({ onFiltrar }: FiltrosProps) {
           type="text"
           name="nombre"
           id="nombre"
+          ref={filtroRef}
           className="rounded-lg border px-1 py-2.5 text-sm bg-white text-slate-800 placeholder-slate-400 "
           value={filtros.nombre}
           onChange={handleChange}
